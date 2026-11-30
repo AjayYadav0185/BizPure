@@ -42,4 +42,22 @@ class AuthController extends Controller
             ],
         ]);
     }
+
+    public function logout(Request $request)
+    {
+        $request->user()->currentAccessToken()->delete();
+
+        return response()->json(['message' => 'Logged out.']);
+    }
+
+    public function me(Request $request)
+    {
+        return response()->json([
+            'id' => $request->user()->id,
+            'name' => $request->user()->name,
+            'email' => $request->user()->email,
+            'role' => $request->user()->role,
+            'vendor_id' => $request->user()->vendor_id,
+        ]);
+    }
 }

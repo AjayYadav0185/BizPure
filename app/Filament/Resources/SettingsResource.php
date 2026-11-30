@@ -81,12 +81,12 @@ class SettingsResource extends Resource
     {
         return $table
             ->columns([
-                Forms\Components\TextColumn::make('key')
+                Tables\Columns\TextColumn::make('key')
                     ->label('Setting Key')
                     ->searchable(),
-                Forms\Components\TextColumn::make('value')
+                Tables\Columns\TextColumn::make('value')
                     ->label('Value'),
-                Forms\Components\TextColumn::make('updated_at')
+                Tables\Columns\TextColumn::make('updated_at')
                     ->label('Last Updated')
                     ->dateTime(),
             ])
